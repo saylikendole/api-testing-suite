@@ -1,0 +1,17 @@
+{
+  "name": "api-testing-suite",
+  "version": "1.0.0",
+  "description": "API test automation suite using Newman + Postman for JSONPlaceholder API",
+  "scripts": {
+    "test": "newman run collections/JSONPlaceholder.postman_collection.json -e environments/dev.postman_environment.json --reporters cli,htmlextra --reporter-htmlextra-export reports/report.html",
+    "test:posts": "newman run collections/JSONPlaceholder.postman_collection.json -e environments/dev.postman_environment.json --folder Posts",
+    "test:users": "newman run collections/JSONPlaceholder.postman_collection.json -e environments/dev.postman_environment.json --folder Users",
+    "test:comments": "newman run collections/JSONPlaceholder.postman_collection.json -e environments/dev.postman_environment.json --folder Comments",
+    "test:json": "newman run collections/JSONPlaceholder.postman_collection.json -e environments/dev.postman_environment.json --reporters json --reporter-json-export reports/results.json",
+    "test:ci": "newman run collections/JSONPlaceholder.postman_collection.json -e environments/dev.postman_environment.json --reporters cli,junit --reporter-junit-export reports/junit.xml"
+  },
+  "devDependencies": {
+    "newman": "^6.1.0",
+    "newman-reporter-htmlextra": "^1.22.11"
+  }
+}
